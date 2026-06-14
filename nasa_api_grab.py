@@ -3,7 +3,7 @@ from io import BytesIO
 from PIL import Image
 
 endpoint = "https://epic.gsfc.nasa.gov/api/natural"
-# Replace DEMO_KEY below with your own key if you generated one.
+# Replace DEMO_KEY below with your own key if you generated one. Please do not use mine
 api_key = "c3MeMlGDUIrbSxzLc7YyXVgn9d8go3Cc9sdnyzSH"
 #query_params = {"api_key": api_key, "earth_date": "2020-07-01"}
 response = requests.get(endpoint)
@@ -14,7 +14,7 @@ if data:
     # Get the first image dictionary from the list
     first_item = data[0]
     
-    image_name = first_item['image']  # e.g., 'epic_1b_2026060604555'
+    image_name = first_item['image'] 
     date_string = first_item['date']  # e.g., '2026-06-06 00:41:06'
     
     # 2. NASA requires the date formatted as YYYY/MM/DD to locate the file path
@@ -34,11 +34,10 @@ if data:
         # Convert the raw download bytes into an actual viewable image object
         img = Image.open(BytesIO(img_response.content))
         
-        # Show the image using your computer's default photo viewer
+        # Show the image using computer's default photo viewer
         img.show()
         
-        # Optional: Save it locally in your PCvision folder if you want to keep it
-        img.save(f"{image_name}.png")
+        
     else:
         print(f"Failed to download image. Status: {img_response.status_code}")
 else:
